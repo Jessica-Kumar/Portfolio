@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jessica Kumar — Full Stack AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F5F2EA;
+      --paper-deep: #ECE7DC;
+      --ink: #283330;
+      --ink-soft: #5E6E68;
+      --sage: #7C9885;
+      --sage-deep: #5E7C6B;
+      --sage-light: #DCE6DE;
+      --mist: #CBDACE;
+      --amber: #DDA15E;
+      --mono-bg: #20302B;
+      --mono-text: #D9E8E0;
+      --mono-key: #9CC6AC;
+      --mono-str: #E3B881;
+
+      --font-display: "Fraunces", serif;
+      --font-body: "IBM Plex Sans", sans-serif;
+      --font-mono: "IBM Plex Mono", monospace;
+
+      --maxw: 1100px;
+      --pad: clamp(20px, 5vw, 64px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--sage);
+      color: var(--paper);
+    }
+
+    a {
+      color: var(--sage-deep);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--ink);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--sage-deep);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ---------- layout helpers ---------- */
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    section {
+      padding: clamp(56px, 10vw, 120px) 0;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--sage-deep);
+    }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      margin: 0 0 36px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- nav ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 242, 234, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .logo span {
+      color: var(--sage-deep);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(14px, 2vw, 28px);
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    nav ul li a {
+      color: var(--ink-soft);
+      padding: 4px 2px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: var(--ink);
+      border-color: var(--sage);
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-top: clamp(70px, 14vw, 150px);
+      padding-bottom: clamp(70px, 14vw, 150px);
+    }
+
+    .hero-field {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.7;
+    }
+
+    .hero-field circle {
+      fill: var(--sage);
+    }
+
+    .hero-field circle.dot--mist {
+      fill: var(--mist);
+    }
+
+    .hero-field line {
+      stroke: var(--mist);
+      stroke-width: 1;
+    }
+
+    .hero .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--sage-deep);
+      margin: 0 0 22px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-kicker .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background: var(--amber);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1.1s steps(1) infinite;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      line-height: 1.02;
+      margin: 0 0 28px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--sage-deep);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      max-width: 640px;
+      color: var(--ink);
+      margin: 0 0 38px;
+    }
+
+    .hero-tagline .tok {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: tokenIn 0.5s ease forwards;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 9px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 100px;
+      color: var(--ink);
+      background: transparent;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .pill:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .pill--accent {
+      border-color: var(--sage-deep);
+      background: var(--sage-deep);
+      color: var(--paper);
+    }
+
+    .pill--accent:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* ---------- about ---------- */
+    .about {
+      background: var(--paper-deep);
+      border-top: 1px solid var(--mist);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(30px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .about-grid p {
+      font-size: clamp(1rem, 1.6vw, 1.18rem);
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .about-grid p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-meta {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-meta .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px dashed var(--mist);
+      padding-bottom: 10px;
+    }
+
+    .about-meta .row span:first-child {
+      color: var(--sage-deep);
+    }
+
+    @media (max-width: 760px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-meta {
+        order: -1;
+      }
+    }
+
+    /* ---------- stack ---------- */
+    .stack-band {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--mist);
+      align-items: baseline;
+    }
+
+    .stack-band:last-child {
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .stack-band .label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .stack-band .label strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      background: var(--sage-light);
+      color: var(--sage-deep);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .stack-band {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    /* ---------- projects ---------- */
+    .project {
+      border: 1px solid var(--mist);
+      border-radius: 14px;
+      padding: clamp(22px, 4vw, 38px);
+      background: var(--paper);
+      margin-bottom: 28px;
+    }
+
+    .project-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .project-head h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      margin: 0;
+    }
+
+    .project-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .pipeline .stage {
+      padding: 7px 12px;
+      border: 1px solid var(--sage);
+      border-radius: 6px;
+      color: var(--sage-deep);
+      background: var(--sage-light);
+    }
+
+    .pipeline .arrow {
+      color: var(--mist);
+      font-size: 1rem;
+    }
+
+    .project ul {
+      margin: 0 0 18px;
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project ul li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.97rem;
+    }
+
+    .project ul li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--sage-deep);
+      font-weight: 600;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .metric {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 6px 12px;
+      background: var(--amber);
+      color: var(--ink);
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* ---------- timeline (achievements / education) ---------- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-top: 1px solid var(--mist);
+    }
+
+    .timeline .tl-item:last-child {
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--sage-deep);
+    }
+
+    .tl-body h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.08rem;
+      margin: 0 0 6px;
+    }
+
+    .tl-body p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      .tl-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(20px, 5vw, 60px);
+    }
+
+    @media (max-width: 760px) {
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+    }
+
+    /* ---------- footer / contact ---------- */
+    footer {
+      background: var(--mono-bg);
+      color: var(--mono-text);
+      padding: clamp(50px, 9vw, 100px) 0 40px;
+    }
+
+    footer .eyebrow {
+      color: var(--mono-key);
+    }
+
+    footer .eyebrow::before {
+      background: var(--mono-key);
+    }
+
+    footer h2.section-title {
+      color: var(--mono-text);
+    }
+
+    .codeblock {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.6vw, 1rem);
+      line-height: 1.9;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: clamp(20px, 4vw, 36px);
+      overflow-x: auto;
+    }
+
+    .codeblock .k {
+      color: var(--mono-key);
+    }
+
+    .codeblock .s {
+      color: var(--mono-str);
+    }
+
+    .codeblock .p {
+      color: var(--mono-text);
+      opacity: 0.55;
+    }
+
+    .codeblock a {
+      color: var(--mono-str);
+    }
+
+    .codeblock a:hover {
+      color: var(--paper);
+    }
+
+    footer .foot-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(217, 232, 224, 0.45);
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    /* ---------- reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- animations ---------- */
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes tokenIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(var(--dx, 6px), var(--dy, -6px));
+      }
+    }
+
+    .hero-field .node {
+      animation: drift var(--dur, 10s) ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-tagline .tok {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .hero-field .node {
+        animation: none;
+      }
+
+      .hero-kicker .cursor {
+        animation: none;
+      }
+
+      .reveal {
+        transition: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap">
+      <div class="logo">jessica<span>.</span>kumar</div>
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#stack">stack</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#education">education</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <svg class="hero-field" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line x1="120" y1="90" x2="280" y2="180"></line>
+      <line x1="280" y1="180" x2="240" y2="340"></line>
+      <line x1="280" y1="180" x2="470" y2="120"></line>
+      <line x1="470" y1="120" x2="640" y2="200"></line>
+      <line x1="640" y1="200" x2="800" y2="120"></line>
+      <line x1="640" y1="200" x2="700" y2="380"></line>
+      <line x1="240" y1="340" x2="430" y2="430"></line>
+      <line x1="430" y1="430" x2="700" y2="380"></line>
+      <line x1="430" y1="430" x2="560" y2="540"></line>
+      <line x1="800" y1="120" x2="900" y2="260"></line>
+      <line x1="900" y1="260" x2="820" y2="430"></line>
+      <line x1="820" y1="430" x2="700" y2="380"></line>
+      <line x1="120" y1="90" x2="60" y2="260"></line>
+      <line x1="60" y1="260" x2="240" y2="340"></line>
+
+      <circle class="node" style="--dx:8px;--dy:-10px;--dur:12s" cx="120" cy="90" r="5"></circle>
+      <circle class="node dot--mist" style="--dx:-6px;--dy:8px;--dur:9s" cx="280" cy="180" r="7"></circle>
+      <circle class="node" style="--dx:10px;--dy:6px;--dur:14s" cx="240" cy="340" r="4"></circle>
+      <circle class="node dot--mist" style="--dx:-8px;--dy:-8px;--dur:11s" cx="470" cy="120" r="6"></circle>
+      <circle class="node" style="--dx:6px;--dy:10px;--dur:10s" cx="640" cy="200" r="5"></circle>
+      <circle class="node dot--mist" style="--dx:-10px;--dy:6px;--dur:13s" cx="800" cy="120" r="6"></circle>
+      <circle class="node" style="--dx:8px;--dy:-6px;--dur:9.5s" cx="430" cy="430" r="7"></circle>
+      <circle class="node dot--mist" style="--dx:-6px;--dy:-10px;--dur:12.5s" cx="700" cy="380" r="5"></circle>
+      <circle class="node" style="--dx:9px;--dy:8px;--dur:8.5s" cx="900" cy="260" r="4"></circle>
+      <circle class="node dot--mist" style="--dx:-7px;--dy:9px;--dur:11.5s" cx="820" cy="430" r="6"></circle>
+      <circle class="node" style="--dx:5px;--dy:-9px;--dur:10.5s" cx="560" cy="540" r="5"></circle>
+      <circle class="node dot--mist" style="--dx:-9px;--dy:5px;--dur:9s" cx="60" cy="260" r="5"></circle>
+    </svg>
+
+    <div class="wrap">
+      <p class="hero-kicker">~/portfolio$ whoami<span class="cursor"></span></p>
+      <h1>Jessica<br><em>Kumar</em></h1>
+      <p class="hero-tagline" id="tagline"></p>
+      <div class="hero-links">
+        <a class="pill pill--accent" href="#projects">View projects</a>
+        <a class="pill" href="mailto:ajessicakumar@gmail.com">Email</a>
+        <a class="pill" href="https://github.com/Jessica-Kumar" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://linkedin.com/in/Jessica-Kumar22" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="https://hf.co/spaces/JessicaKumar" target="_blank" rel="noopener">Hugging Face</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <p class="eyebrow">about</p>
+      <div class="about-grid">
+        <div class="about-meta reveal">
+          <div class="row"><span>role</span><span>Full Stack AI Engineer</span></div>
+          <div class="row"><span>status</span><span>final-year B.Tech CSE</span></div>
+          <div class="row"><span>availability</span><span>remote internship, immediate</span></div>
+          <div class="row"><span>location</span><span>Meerut, India</span></div>
+          <div class="row"><span>focus</span><span>RAG · agents · MLOps</span></div>
+        </div>
+        <div class="reveal">
+          <p>I build systems that sit between a model and the people who rely on it — retrieval pipelines that find the
+            right context, agent graphs that decide what happens next, and the Docker, CI, and monitoring layers that
+            keep all of it running quietly in production.</p>
+          <p>Most of my recent work has been about doing more with less: swapping paid APIs for local inference,
+            compressing latency, and designing pipelines that fail gracefully. I like projects where the AI layer, the
+            backend, and the interface all have to agree with each other — and I tend to build all three myself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <p class="eyebrow">stack</p>
+      <h2 class="section-title">What I build with</h2>
+      <div class="reveal">
+        <div class="stack-band">
+          <div class="label"><strong>AI / ML</strong>core layer</div>
+          <div class="chips">
+            <span class="chip">LLM Pipelines</span><span class="chip">RAG</span><span class="chip">LangChain</span><span
+              class="chip">LangGraph</span>
+            <span class="chip">Prompt Engineering</span><span class="chip">QLoRA / LoRA</span><span
+              class="chip">Embeddings</span>
+            <span class="chip">Transformers</span><span class="chip">Agentic Workflows</span><span class="chip">Whisper
+              (local STT)</span><span class="chip">Deepgram STT</span>
+          </div>
+        </div>
+        <div class="stack-band">
+          <div class="label"><strong>Backend</strong>services</div>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span
+              class="chip">REST APIs</span>
+            <span class="chip">Async Pipelines</span><span class="chip">Celery</span><span
+              class="chip">Redis</span><span class="chip">Webhooks</span><span class="chip">Microservices</span>
+          </div>
+        </div>
+        <div class="stack-band">
+          <div class="label"><strong>Frontend</strong>interface</div>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Vite</span><span
+              class="chip">Tailwind CSS</span>
+            <span class="chip">HTML5 / CSS3</span><span class="chip">Server-Sent Events</span><span
+              class="chip">Streaming UI</span>
+          </div>
+        </div>
+        <div class="stack-band">
+          <div class="label"><strong>Data &amp; storage</strong>retrieval</div>
+          <div class="chips">
+            <span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span
+              class="chip">ChromaDB</span>
+            <span class="chip">Pinecone</span><span class="chip">Weaviate</span><span class="chip">FAISS</span>
+            <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">SQL (CTEs, Window
+              Fns)</span><span class="chip">Tableau</span>
+          </div>
+        </div>
+        <div class="stack-band">
+          <div class="label"><strong>MLOps &amp; infra</strong>operations</div>
+          <div class="chips">
+            <span class="chip">Docker</span><span class="chip">GitHub Actions / CI-CD</span><span class="chip">Model
+              Deployment</span>
+            <span class="chip">Experiment Tracking</span><span class="chip">Prometheus</span><span
+              class="chip">Grafana</span><span class="chip">AWS EC2</span><span class="chip">Nginx</span><span
+              class="chip">Linux</span>
+          </div>
+        </div>
+        <div class="stack-band">
+          <div class="label"><strong>Tooling</strong>workflow</div>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">Postman</span><span class="chip">Jupyter</span><span
+              class="chip">Cursor AI</span>
+            <span class="chip">Selenium</span><span class="chip">yt-dlp</span><span class="chip">PyTorch</span><span
+              class="chip">Scikit-learn</span><span class="chip">Hugging Face</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects"
+    style="background: var(--paper-deep); border-top: 1px solid var(--mist); border-bottom: 1px solid var(--mist);">
+    <div class="wrap">
+      <p class="eyebrow">projects</p>
+      <h2 class="section-title">Things I've shipped</h2>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <h3>CreatorIQ — RAG video analytics dashboard</h3>
+          <span class="project-date">June 2026</span>
+        </div>
+        <div class="pipeline">
+          <span class="stage">yt-dlp + Selenium</span><span class="arrow">→</span>
+          <span class="stage">local Whisper (CPU)</span><span class="arrow">→</span>
+          <span class="stage">ChromaDB (MiniLM)</span><span class="arrow">→</span>
+          <span class="stage">LangGraph + Gemini fallback</span><span class="arrow">→</span>
+          <span class="stage">React SSE chat UI</span>
+        </div>
+        <ul>
+          <li>Compares YouTube Shorts and Instagram Reels through a full-stack RAG system: LangGraph state machine,
+            FastAPI backend, streaming React UI.</li>
+          <li>Built a credential-free Instagram auth bridge with Selenium — session cookies are captured locally and
+            never stored server-side.</li>
+          <li>Ingestion pipeline prepends engagement metrics to vector chunks, so the LLM can make accurate statistical
+            comparisons across content.</li>
+          <li>Inference runs in Docker behind a cascading Gemini fallback chain, with real-time token rendering and
+            source-linked citations in the UI.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric">infra cost $5,730 → $120/mo (-97.9%)</span>
+          <span class="metric">100% uptime via model failover</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <h3>Autonomous multi-platform content distribution pipeline</h3>
+          <span class="project-date">Dec 2025 – Feb 2026</span>
+        </div>
+        <div class="pipeline">
+          <span class="stage">Deepgram STT</span><span class="arrow">→</span>
+          <span class="stage">Mistral-7B (QLoRA)</span><span class="arrow">→</span>
+          <span class="stage">RAG: FAISS + ChromaDB</span><span class="arrow">→</span>
+          <span class="stage">Celery + Redis queue</span><span class="arrow">→</span>
+          <span class="stage">LinkedIn / Discord</span>
+        </div>
+        <ul>
+          <li>Voice goes in via Deepgram STT, content comes out fine-tuned for tone with a QLoRA-tuned Mistral-7B, and
+            posts schedule themselves.</li>
+          <li>RAG layer runs over 8,000 embedded knowledge chunks using hybrid dense + keyword reranking for retrieval
+            relevance.</li>
+          <li>MLOps loop: Dockerized deployment, GitHub Actions CI/CD, and automatic model versioning on every push to
+            main.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric">2.8s avg generation latency</span>
+          <span class="metric">40 queued runs/day, zero drops</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <h3>Distributed ML inference optimization engine</h3>
+          <span class="project-date">Oct – Dec 2024</span>
+        </div>
+        <div class="pipeline">
+          <span class="stage">incoming requests</span><span class="arrow">→</span>
+          <span class="stage">async batching (50ms window)</span><span class="arrow">→</span>
+          <span class="stage">DistilBERT inference</span><span class="arrow">→</span>
+          <span class="stage">Prometheus + Grafana</span>
+        </div>
+        <ul>
+          <li>Async batched inference with a dynamic 50ms collection window cut DistilBERT deployment latency
+            dramatically.</li>
+          <li>Benchmarked async FastAPI against synchronous Flask under Locust load testing to validate the throughput
+            gain.</li>
+          <li>Full stack containerized with Docker Compose; Prometheus and Grafana wired up for live experiment
+            tracking.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric">latency 2.9s → 1.1s</span>
+          <span class="metric">+60% throughput</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-head">
+          <h3>AI-driven threat intelligence &amp; log correlation</h3>
+          <span class="project-date">Feb – Mar 2024</span>
+        </div>
+        <div class="pipeline">
+          <span class="stage">500K log entries</span><span class="arrow">→</span>
+          <span class="stage">Isolation Forest + Random Forest</span><span class="arrow">→</span>
+          <span class="stage">K-Means on TF-IDF</span><span class="arrow">→</span>
+          <span class="stage">FastAPI + ELK dashboard</span>
+        </div>
+        <ul>
+          <li>Processed 500K log entries with an Isolation Forest / Random Forest ensemble, improving F1 through feature
+            engineering on packet size ratios.</li>
+          <li>K-Means clustering on TF-IDF log embeddings cut duplicate alert noise significantly.</li>
+          <li>Model serving via FastAPI and Docker, with threat trends visualized on an ELK Stack dashboard.</li>
+        </ul>
+        <div class="metrics">
+          <span class="metric">F1 0.71 → 0.84</span>
+          <span class="metric">-40% duplicate alerts</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="reveal">
+          <p class="eyebrow">achievements</p>
+          <h2 class="section-title">Hackathons</h2>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">2024</div>
+              <div class="tl-body">
+                <h4>InnoTech Hackathon, KIET</h4>
+                <p>Built a machine learning model for cancer detection.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2025</div>
+              <div class="tl-body">
+                <h4>Smart India Hackathon, KIET</h4>
+                <p>Part of a 4-member team building an IoT + ML waste segregation system with a gamified credit reward
+                  engine.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">education</p>
+          <h2 class="section-title">Background</h2>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">2023–2027</div>
+              <div class="tl-body">
+                <h4>KIET Group of Institutions, Ghaziabad</h4>
+                <p>B.Tech, Computer Science &amp; Engineering · CGPA 7.48/10</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2020–2022</div>
+              <div class="tl-body">
+                <h4>St. Thomas' English Medium School, Meerut</h4>
+                <p>ISC (Class XII) — 83.0% · ICSE (Class X) — 75.6%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <p class="eyebrow">contact</p>
+      <h2 class="section-title">Let's talk</h2>
+      <div class="codeblock reveal">
+        <span class="p">{</span><br>
+        &nbsp;&nbsp;<span class="k">"name"</span><span class="p">:</span> <span class="s">"Jessica Kumar"</span><span
+          class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"role"</span><span class="p">:</span> <span
+          class="s">"full_stack_ai_engineer"</span><span class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"email"</span><span class="p">:</span> <a
+          href="mailto:ajessicakumar@gmail.com">"ajessicakumar@gmail.com"</a><span class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"phone"</span><span class="p">:</span> <span class="s">"+91 7906323343"</span><span
+          class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"github"</span><span class="p">:</span> <a href="https://github.com/Jessica-Kumar"
+          target="_blank" rel="noopener">"github.com/Jessica-Kumar"</a><span class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"linkedin"</span><span class="p">:</span> <a
+          href="https://linkedin.com/in/Jessica-Kumar22" target="_blank"
+          rel="noopener">"linkedin.com/in/Jessica-Kumar22"</a><span class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"huggingface"</span><span class="p">:</span> <a
+          href="https://hf.co/spaces/JessicaKumar" target="_blank" rel="noopener">"hf.co/spaces/JessicaKumar"</a><span
+          class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"docker"</span><span class="p">:</span> <a
+          href="https://hub.docker.com/u/JessicaKumar" target="_blank"
+          rel="noopener">"hub.docker.com/u/JessicaKumar"</a><span class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"location"</span><span class="p">:</span> <span class="s">"Meerut,
+          India"</span><span class="p">,</span><br>
+        &nbsp;&nbsp;<span class="k">"status"</span><span class="p">:</span> <span class="s">"open to remote internships
+          — available immediately"</span><br>
+        <span class="p">}</span>
+      </div>
+      <p class="foot-note">designed &amp; built by Jessica Kumar</p>
+    </div>
+  </footer>
+
+  <script>
+    // streaming tagline
+    const tagline = "Full Stack AI Engineer building RAG systems, agentic pipelines, and the production infrastructure underneath them — currently finishing a Computer Science and Engineering degree at KIET.";
+    const taglineEl = document.getElementById('tagline');
+    const words = tagline.split(' ');
+    words.forEach((w, i) => {
+      const span = document.createElement('span');
+      span.className = 'tok';
+      span.style.animationDelay = (i * 0.045) + 's';
+      span.textContent = w + (i < words.length - 1 ? '\u00A0' : '');
+      taglineEl.appendChild(span);
+    });
+
+    // scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+
+</html>
